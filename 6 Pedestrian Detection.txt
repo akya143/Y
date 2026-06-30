@@ -1,0 +1,13 @@
+import cv2
+pedestrian_cascade = cv2.CascadeClassifier(cv2.data.haarcascades + 
+'haarcascade_fullbody.xml')
+image = cv2.imread(r"C:\Users\Medhansh\Downloads\MSC IT SEM 2 COMPUTER 
+VISION\pedestrainimg.jpg")
+gray = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
+pedestrians = pedestrian_cascade.detectMultiScale(gray, scaleFactor=1.1, 
+minNeighbors=1, minSize=(5, 5))
+for (x, y, w, h) in pedestrians:
+ cv2.rectangle(image, (x, y), (x+w, y+h), (0, 255, 0), 2)
+cv2.imshow('Pedestrian Detection', image)
+cv2.waitKey(0)
+cv2.destroyAllWindows()

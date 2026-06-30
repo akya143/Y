@@ -1,0 +1,21 @@
+import cv2
+import numpy as np
+def estimate_alpha(image, trimap):
+image = image.astype(np.float32) / 255.0
+trimap = trimap.astype(np.float32) / 255.0
+foreground = np.where(trimap > 0.95, 1.0, 0.0) # Foreground mask
+alpha = np.where(trimap > 0.05, 1.0, 0.0) # Alpha initialization
+ for _ in range(5): # Iterative refinement
+alpha = (image[:, :, 0] - image[:, :, 2] * alpha) / (1e-12 + foreground + 
+(1.0 - trimap) * alpha)
+ alpha = np.clip(alpha, 0, 1)
+return alpha
+if __name__ == "__main__":
+ image = cv2.imread(r"C:\Users\Medhansh\Downloads\MSC IT SEM 
+2 COMPUTER VISION\model.jpg")
+ trimap = cv2.imread(r"C:\Users\Medhansh\Downloads\MSC IT SEM 
+2 COMPUTER VISION\model.jpg", cv2.IMREAD_GRAYSCALE)
+ alpha = estimate_alpha(image, trimap)
+ cv2.imshow("Alpha Matte", alpha)
+ cv2.waitKey(0)
+ cv2.destroyAllWindows()
